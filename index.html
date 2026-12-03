@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flag Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Flag Finder home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 21V4m0 1h10l-1.8 4L15 13H5"/></svg>
+        </span>
+        <span>Flag Finder</span>
+      </a>
+
+      <div class="scoreboard" aria-label="Game statistics">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="setupScreen" class="setup-screen">
+      <div class="setup-card">
+        <p class="eyebrow">World Geography</p>
+        <h1>How many flags can<br>you identify?</h1>
+        <p class="setup-copy">Choose a challenge and test your country knowledge.</p>
+
+        <div id="factCard" class="fact-card" aria-live="polite">
+          <span class="fact-icon" aria-hidden="true">✦</span>
+          <div>
+            <p class="fact-label">Did you know?</p>
+            <p id="randomFact" class="fact-text"></p>
+          </div>
+        </div>
+
+        <div class="mode-picker" role="radiogroup" aria-label="Challenge mode">
+          <button class="mode-option active" data-mode="flag" role="radio" aria-checked="true">
+            <span class="mode-icon" aria-hidden="true">⚑</span>
+            <span><strong>Flags</strong><small>Identify the flag</small></span>
+          </button>
+          <button class="mode-option" data-mode="map" role="radio" aria-checked="false">
+            <span class="mode-icon" aria-hidden="true">◎</span>
+            <span><strong>Maps</strong><small>Identify the country shape</small></span>
+          </button>
+          <button class="mode-option" data-mode="capital" role="radio" aria-checked="false">
+            <span class="mode-icon" aria-hidden="true">⌖</span>
+            <span><strong>Capitals</strong><small>Name the capital city</small></span>
+          </button>
+        </div>
+
+        <div class="length-picker" role="radiogroup" aria-label="Number of flags">
+          <button class="length-option" data-count="10" role="radio" aria-checked="false">
+            <strong>10</strong><span>Quick round</span>
+          </button>
+          <button class="length-option active" data-count="20" role="radio" aria-checked="true">
+            <strong>20</strong><span>Classic</span>
+          </button>
+          <button class="length-option" data-count="30" role="radio" aria-checked="false">
+            <strong>30</strong><span>Expert</span>
+          </button>
+          <button class="length-option" data-count="50" role="radio" aria-checked="false">
+            <strong>50</strong><span>Master</span>
+          </button>
+        </div>
+
+        <section class="settings-panel" aria-label="Game settings">
+          <div class="settings-heading">
+            <div>
+              <p class="settings-eyebrow">Settings</p>
+              <strong>Customize your quiz</strong>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">Theme</span>
+            <div class="theme-picker" role="radiogroup" aria-label="Color theme">
+              <button class="theme-option active" data-theme="light" role="radio" aria-checked="true"><span aria-hidden="true">☀</span> Light</button>
+              <button class="theme-option" data-theme="dark" role="radio" aria-checked="false"><span aria-hidden="true">☾</span> Dark</button>
+            </div>
+          </div>
+
+          <div class="setting-row continent-row">
+            <label class="setting-label" for="continentSelect">Continent</label>
+            <select id="continentSelect" class="continent-select">
+              <option value="World">Whole world</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="Oceania">Oceania</option>
+              <option value="South America">South America</option>
+            </select>
+          </div>
+        </section>
+
+        <button id="startButton" class="primary-button">Start game <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-live="polite">
+      <div class="game-top">
+        <button id="exitButton" class="text-button" type="button"><span aria-hidden="true">←</span> Exit</button>
+        <div class="progress-wrap">
+          <span id="progressLabel">Question 1 of 20</span>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="flag-stage">
+          <div id="capitalPrompt" class="capital-prompt hidden">
+            <span class="capital-kicker">Capital city of</span>
+            <strong id="capitalCountry"></strong>
+          </div>
+          <img id="challengeImage" alt="Country challenge to identify" />
+          <svg id="mapImage" class="map-image hidden" viewBox="0 0 1000 500" role="img" aria-label="Country land silhouette to identify">
+            <g id="mapGroup"></g>
+          </svg>
+        </div>
+
+        <div class="answer-area">
+          <p class="question-label">Which country does this belong to?</p>
+          <div id="answers" class="answers-grid"></div>
+          <div id="feedback" class="feedback hidden"></div>
+          <button id="nextButton" class="primary-button next-button hidden" type="button">Next flag <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="setup-screen hidden">
+      <div class="setup-card result-card">
+        <p class="eyebrow">Round complete</p>
+        <h1 id="resultTitle">Great run!</h1>
+        <div class="result-score">
+          <strong id="finalScore">0</strong>
+          <span id="finalLabel">correct answers</span>
+        </div>
+        <p id="resultMessage" class="setup-copy"></p>
+        <button id="playAgainButton" class="primary-button">Play again <span aria-hidden="true">↻</span></button>
+        <button id="changeLengthButton" class="secondary-button">Change length</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
